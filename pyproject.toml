@@ -27,6 +27,3 @@ path = "src/scan_cleaner/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/scan_cleaner"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
