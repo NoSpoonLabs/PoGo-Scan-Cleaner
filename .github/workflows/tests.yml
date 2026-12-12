@@ -1,6 +1,7 @@
 name: Tests
 
 on:
+  # Kept: a pull request need not be up to date with main, and no scheduled run would catch a break after the merge.
   push:
     branches: [main]
   pull_request:
@@ -9,6 +10,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   pytest:
